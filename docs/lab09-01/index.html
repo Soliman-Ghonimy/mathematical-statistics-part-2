@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 09-01: Paired and unpaired tests of the sleep data</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Paired and unpaired tests of the sleep data</h1><div class="where">Computer lab 09-01 · Chapter 9, Tests for Parameters in Practice · Section 9.2, Two means: pooled, Welch and paired</div></div>
+<div dir="rtl" lang="ar"><h1>اختبارا الأزواج والعيّنتين المستقلتين لبيانات النوم</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">09-01</bdi> · الفصل 9، اختبارات المعلمات في التطبيق · القسم 9.2، متوسطان: المجمَّع وولش والأزواج</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch09_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch09_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">s &lt;- sleep$extra
+a &lt;- s[1:10]; b &lt;- s[11:20]
+p &lt;- t.test(b, a, paired = TRUE)
+w &lt;- t.test(b, a)
+cat(round(c(p$statistic, p$p.value,
+  w$statistic, w$p.value), 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">4.0621 0.0028 1.8608 0.0794</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">from scipy import stats as st
+a = [.7, -1.6, -.2, -1.2, -.1,
+     3.4, 3.7, .8, 0, 2]
+b = [1.9, .8, 1.1, .1, -.1,
+     4.4, 5.5, 1.6, 4.6, 3.4]
+p = st.ttest_rel(b, a)
+w = st.ttest_ind(b, a, equal_var=0)
+for r in p, w:
+    print(*[round(v, 4) for v in r])</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">4.0621 0.0028
+1.8608 0.0794</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab08-03/">← Lab 08-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab09-02/">Lab 09-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

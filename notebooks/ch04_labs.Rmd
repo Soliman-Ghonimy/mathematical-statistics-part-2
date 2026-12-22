@@ -1,0 +1,77 @@
+---
+title: "Chapter 4: Sufficiency, Completeness and Optimal Unbiased Estimation"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 4: الكفاية والتمام والتقدير غير المتحيز الأمثل**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+## Rao–Blackwell for a Poisson probability
+
+Lab `lab04-01`, Section 4.4
+
+<div dir="rtl">
+
+**راو–بلاكويل لاحتمال في نموذج بواسون**، القسم 4.4
+
+</div>
+
+```{r lab04-01}
+set.seed(1)
+n <- 12; lam <- 28 / 12; N <- 1e4
+x <- matrix(rpois(N * n, lam), N)
+w <- as.numeric(x[, 1] == 0)
+f <- ((n - 1) / n)^rowSums(x)
+r <- c(mean(w), mean(f),
+       var(w), var(f))
+cat(round(r, 4), "\n")
+```
+
+## UMVUE and MLE of a reliability
+
+Lab `lab04-02`, Section 4.5
+
+<div dir="rtl">
+
+**مقدِّرا الموثوقية: UMVUE والإمكان الأعظم**، القسم 4.5
+
+</div>
+
+```{r lab04-02}
+set.seed(1)
+n <- 8; lam <- 0.381; N <- 1e4
+x <- matrix(rexp(N * n, lam), N)
+s <- rowSums(x); R <- exp(-lam)
+u <- pmax(1 - 1 / s, 0)^(n - 1)
+m <- exp(-n / s)
+r <- c(R, mean(u), mean(m),
+  mean((u - R)^2), mean((m - R)^2))
+cat(round(r, 4), "\n")
+```
+
+## Is $\bar X$ independent of $S^{2}$?
+
+Lab `lab04-03`, Section 4.6
+
+<div dir="rtl">
+
+**هل $\bar X$ مستقل عن $S^{2}$؟**، القسم 4.6
+
+</div>
+
+```{r lab04-03}
+set.seed(1)
+N <- 1e4; n <- 10
+z <- matrix(rnorm(N * n), N)
+e <- matrix(rexp(N * n), N)
+f <- function(x)
+  cor(rowMeans(x), apply(x, 1, var))
+cat(round(c(f(z), f(e)), 2), "\n")
+```

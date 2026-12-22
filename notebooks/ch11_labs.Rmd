@@ -1,0 +1,91 @@
+---
+title: "Chapter 11: Nonparametric Methods and Permutation Tests"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 11: الطرق اللامعلمية واختبارات التباديل**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("insectsprays.csv", "ozone58.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## The sign test and the signed-rank test
+
+Lab `lab11-01`, Section 11.2
+
+<div dir="rtl">
+
+**اختبار الإشارة واختبار الرتب ذات الإشارة**، القسم 11.2
+
+</div>
+
+```{r lab11-01}
+s <- sleep$extra
+d <- s[11:20] - s[1:10]
+d <- d[d != 0]
+sg <- binom.test(sum(d > 0),
+                 sum(d != 0))
+w <- wilcox.test(d, exact = FALSE,
+                 correct = FALSE)
+r <- c(sg$p.value, w$statistic,
+       w$p.value)
+cat(round(r, 4), "\n")
+```
+
+## Mann–Whitney and Kruskal–Wallis tests
+
+Lab `lab11-02`, Section 11.4
+
+<div dir="rtl">
+
+**اختبارا مان–ويتني وكروسكال–واليس**، القسم 11.4
+
+</div>
+
+```{r lab11-02}
+aq <- na.omit(airquality[, c(1, 5)])
+o5 <- aq$Ozone[aq$Month == 5]
+o8 <- aq$Ozone[aq$Month == 8]
+m <- wilcox.test(o5, o8,
+                 exact = FALSE)
+k <- kruskal.test(count ~ spray,
+                  InsectSprays)
+r <- c(m$statistic, m$p.value,
+       k$statistic, k$p.value)
+cat(signif(r, 4), "\n")
+```
+
+## A permutation test for the wool
+
+Lab `lab11-03`, Section 11.6
+
+<div dir="rtl">
+
+**اختبار تباديل للصوف**، القسم 11.6
+
+</div>
+
+```{r lab11-03}
+A <- c(26,30,54,25,70,52,51,26,67)
+B <- c(27,14,29,19,29,31,41,20,44)
+x <- c(A, B)
+obs <- mean(A) - mean(B)
+cb <- combn(18, 9)
+D <- apply(cb, 2, function(i)
+  mean(x[i]) - mean(x[-i]))
+p <- mean(abs(D) >= obs - 1e-9)
+cat(ncol(cb), round(obs, 4),
+    round(p, 4), "\n")
+```

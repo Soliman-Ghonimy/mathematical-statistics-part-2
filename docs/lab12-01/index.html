@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 12-01: The welds posterior</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The welds posterior</h1><div class="where">Computer lab 12-01 · Chapter 12, Bayesian Inference · Section 12.5, Credible intervals and HPD regions</div></div>
+<div dir="rtl" lang="ar"><h1>التوزيع البَعدي لوصلات اللحام</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">12-01</bdi> · الفصل 12، الاستدلال البيزي · القسم 12.5، فترات المصداقية ومناطق أعلى كثافة بَعدية</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch12_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch12_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">a &lt;- 1 + 3; b &lt;- 1 + 37
+m &lt;- a / (a + b)
+q &lt;- qbeta(c(0.025, 0.975), a, b)
+p &lt;- 1 - pbeta(0.02, a, b)
+cat(round(c(m, q, p), 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0952 0.0272 0.1992 0.991</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">from scipy import stats
+a, b = 1 + 3, 1 + 37
+po = stats.beta(a, b)
+q = po.ppf([0.025, 0.975])
+print(*[round(v, 4) for v in
+  [po.mean(), *q, po.sf(0.02)]])</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0952 0.0272 0.1992 0.991</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab11-03/">← Lab 11-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab12-02/">Lab 12-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

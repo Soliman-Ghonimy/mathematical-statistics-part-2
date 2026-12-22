@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 04-02: UMVUE and MLE of a reliability</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>UMVUE and MLE of a reliability</h1><div class="where">Computer lab 04-02 · Chapter 4, Sufficiency, Completeness and Optimal Unbiased Estimation · Section 4.5, The Lehmann–Scheffé theorem and the UMVUE</div></div>
+<div dir="rtl" lang="ar"><h1>مقدِّرا الموثوقية: <bdi>UMVUE</bdi> والإمكان الأعظم</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">04-02</bdi> · الفصل 4، الكفاية والتمام والتقدير غير المتحيز الأمثل · القسم 4.5، نظرية ليمان–شيفيه والمقدِّر غير المتحيز ذو أصغر تباين بانتظام</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch04_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch04_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+n &lt;- 8; lam &lt;- 0.381; N &lt;- 1e4
+x &lt;- matrix(rexp(N * n, lam), N)
+s &lt;- rowSums(x); R &lt;- exp(-lam)
+u &lt;- pmax(1 - 1 / s, 0)^(n - 1)
+m &lt;- exp(-n / s)
+r &lt;- c(R, mean(u), mean(m),
+  mean((u - R)^2), mean((m - R)^2))
+cat(round(r, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.6832 0.6841 0.6572 0.01 0.011</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+rng = np.random.default_rng(1)
+n, lam, N = 8, 0.381, 10_000
+x = rng.exponential(1 / lam, (N, n))
+s = x.sum(1); R = np.exp(-lam)
+u = np.maximum(1 - 1 / s, 0)**(n - 1)
+m = np.exp(-n / s)
+e = lambda v: ((v - R)**2).mean()
+print(*np.round([R, u.mean(),
+      m.mean(), e(u), e(m)], 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.6832 0.6823 0.6553 0.0098 0.011</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab04-01/">← Lab 04-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab04-03/">Lab 04-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

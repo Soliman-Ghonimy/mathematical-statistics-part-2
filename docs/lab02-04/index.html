@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02-04: Weibull MLE with censored bearings</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Weibull MLE with censored bearings</h1><div class="where">Computer lab 02-04 · Chapter 2, Methods of Estimation · Section 2.6, Censored data and reliability</div></div>
+<div dir="rtl" lang="ar"><h1>الإمكان الأعظم لنموذج وايبل مع محامل مراقَبة</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">02-04</bdi> · الفصل 2، طرق التقدير · القسم 2.6، البيانات المراقَبة والموثوقية</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">d &lt;- read.csv("bearings.csv")
+t &lt;- d$time; f &lt;- d$failed
+nll &lt;- function(q) { # log(b, eta)
+  b &lt;- exp(q[1]); e &lt;- exp(q[2])
+  -sum(f * (log(b / e) + (b - 1) *
+    log(t / e)) - (t / e)^b)
+}
+ctl &lt;- list(reltol = 1e-12)
+q &lt;- optim(c(0, 4), nll, control=ctl)
+cat(round(exp(q$par), 3), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">1.34 111.32</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy.optimize import minimize
+t, f = np.loadtxt("bearings.csv",
+    delimiter=",", skiprows=1).T
+def nll(q):  # q = log(b, eta)
+    b, e = np.exp(q)
+    return -np.sum(f * (np.log(b/e) +
+      (b-1)*np.log(t/e)) - (t/e)**b)
+r = minimize(nll, [0, 4], tol=1e-10)
+print(np.round(np.exp(r.x), 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">[  1.34 111.32]</pre></section>
+</div>
+<div class="data"><p><a href="../data/bearings.csv" download>bearings.csv</a> Endurance of 24 deep-groove ball bearings, in millions of revolutions; failed = 1 for a failure, 0 for a censored life. Lieblein, J. and Zelen, M. (1956), Journal of Research of the National Bureau of Standards 57(5), 273–316, Table B-5.</p><p dir="rtl" lang="ar">أعمار 24 محملاً كروياً بملايين الدورات. والعمود failed فيه 1 للعطل و0 للعمر المراقَب.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab02-06/">← Lab 02-06</a><a href="../">All labs · كل المختبرات</a><a href="../lab02-05/">Lab 02-05 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

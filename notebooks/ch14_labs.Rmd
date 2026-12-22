@@ -1,0 +1,82 @@
+---
+title: "Chapter 14: Multiple Testing and Large-Scale Inference"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 14: الاختبارات المتعددة والاستدلال الواسع النطاق**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("insectsprays.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## Bonferroni, Holm and Benjamini–Hochberg
+
+Lab `lab14-01`, Section 14.2
+
+<div dir="rtl">
+
+**بونفيروني وهولم وبنياميني–هوخبرغ**، القسم 14.2
+
+</div>
+
+```{r lab14-01}
+p <- c(0.001, 0.004, 0.006, 0.012,
+       0.020, 0.028, 0.041, 0.10,
+       0.31, 0.62)
+m <- c("bonferroni", "holm", "BH")
+n <- sapply(m, function(k)
+  sum(p.adjust(p, k) <= 0.05))
+cat(n, "\n")
+```
+
+## Pairwise comparisons of the insect sprays
+
+Lab `lab14-02`, Section 14.3
+
+<div dir="rtl">
+
+**المقارنات الثنائية لمبيدات الحشرات**، القسم 14.3
+
+</div>
+
+```{r lab14-02}
+x <- scan("insectsprays.csv",
+          skip = 1, quiet = TRUE)
+g <- rep(LETTERS[1:6], each = 12)
+r <- suppressWarnings(
+  pairwise.wilcox.test(x, g,
+    p.adjust.method = "none"))
+p <- na.omit(c(r$p.value))
+b <- p.adjust(p, "BH")
+cat(sum(p < .05), sum(b < .05))
+```
+
+## The cost of peeking
+
+Lab `lab14-03`, Section 14.4
+
+<div dir="rtl">
+
+**كلفة النظر المتكرر**، القسم 14.4
+
+</div>
+
+```{r lab14-03}
+set.seed(1)
+z <- matrix(rnorm(2e6), nrow = 20)
+s <- apply(z, 2, cumsum) / sqrt(1:20)
+m <- apply(abs(s), 2, max)
+cat(mean(m > 1.96), mean(m > 2.67))
+```

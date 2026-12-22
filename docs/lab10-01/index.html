@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10-01: χ2 goodness of fit for the horse kicks</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1><i class="m" dir="ltr">χ<sup>2</sup></i> goodness of fit for the horse kicks</h1><div class="where">Computer lab 10-01 · Chapter 10, Categorical Data and Goodness of Fit · Section 10.1, Pearson’s <i class="m" dir="ltr">χ<sup>2</sup></i> goodness-of-fit test</div></div>
+<div dir="rtl" lang="ar"><h1>اختبار <i class="m" dir="ltr">χ<sup>2</sup></i> لجودة التوفيق لبيانات رفس الخيول</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">10-01</bdi> · الفصل 10، البيانات الفئوية وجودة التوفيق · القسم 10.1، اختبار بيرسون <i class="m" dir="ltr">χ<sup>2</sup></i> لجودة التوفيق</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch10_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch10_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">o &lt;- c(109, 65, 22, 3, 1)
+lam &lt;- sum(0:4 * o) / sum(o)
+p &lt;- dpois(0:2, lam)
+p &lt;- c(p, 1 - sum(p)); E &lt;- 200 * p
+O &lt;- c(109, 65, 22, 4)
+X2 &lt;- sum((O - E)^2 / E)
+pv &lt;- 1 - pchisq(X2, df = 2)
+r &lt;- c(E, X2, pv)
+cat(round(r, 2), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">108.67 66.29 20.22 4.82 0.32 0.85</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+o = np.array([109, 65, 22, 3, 1])
+lam = o @ np.arange(5) / 200
+p = stats.poisson.pmf([0, 1, 2], lam)
+E = 200 * np.append(p, 1 - p.sum())
+O = [109, 65, 22, 4]
+X2 = ((O - E)**2 / E).sum()
+pv = stats.chi2.sf(X2, 2)
+print(*np.round([*E, X2, pv], 2))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">108.67 66.29 20.22 4.82 0.32 0.85</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab09-04/">← Lab 09-04</a><a href="../">All labs · كل المختبرات</a><a href="../lab10-02/">Lab 10-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

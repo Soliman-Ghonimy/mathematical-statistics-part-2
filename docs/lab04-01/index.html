@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 04-01: Rao–Blackwell for a Poisson probability</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Rao–Blackwell for a Poisson probability</h1><div class="where">Computer lab 04-01 · Chapter 4, Sufficiency, Completeness and Optimal Unbiased Estimation · Section 4.4, The Rao–Blackwell theorem</div></div>
+<div dir="rtl" lang="ar"><h1>راو–بلاكويل لاحتمال في نموذج بواسون</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">04-01</bdi> · الفصل 4، الكفاية والتمام والتقدير غير المتحيز الأمثل · القسم 4.4، نظرية راو–بلاكويل</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch04_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch04_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+n &lt;- 12; lam &lt;- 28 / 12; N &lt;- 1e4
+x &lt;- matrix(rpois(N * n, lam), N)
+w &lt;- as.numeric(x[, 1] == 0)
+f &lt;- ((n - 1) / n)^rowSums(x)
+r &lt;- c(mean(w), mean(f),
+       var(w), var(f))
+cat(round(r, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0996 0.0974 0.0897 0.0021</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+rng = np.random.default_rng(1)
+n, lam, N = 12, 28 / 12, 10_000
+x = rng.poisson(lam, (N, n))
+w = (x[:, 0] == 0).astype(float)
+f = ((n - 1) / n)**x.sum(1)
+r = [w.mean(), f.mean(),
+     w.var(ddof=1), f.var(ddof=1)]
+print(*np.round(r, 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0957 0.0973 0.0866 0.002</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab03-03/">← Lab 03-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab04-02/">Lab 04-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

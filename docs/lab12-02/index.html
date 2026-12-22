@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 12-02: Prediction and a Bayes factor for the welds</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Prediction and a Bayes factor for the welds</h1><div class="where">Computer lab 12-02 · Chapter 12, Bayesian Inference · Section 12.6, The predictive distribution</div></div>
+<div dir="rtl" lang="ar"><h1>التنبؤ وعامل بايز لوصلات اللحام</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">12-02</bdi> · الفصل 12، الاستدلال البيزي · القسم 12.6، التوزيع التنبؤي</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch12_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch12_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">k &lt;- 0:20
+pr &lt;- choose(20, k) *
+  beta(4 + k, 58 - k) / beta(4, 38)
+m0 &lt;- dbinom(3, 40, 0.02)
+m1 &lt;- 1 / 41
+cat(round(c(pr[1], sum(k * pr),
+  m1 / m0), 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.1941 1.9048 0.6516</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+k = np.arange(21)
+bb = stats.betabinom(20, 4, 38)
+pr = bb.pmf(k)
+m0 = stats.binom.pmf(3, 40, 0.02)
+m1 = 1 / 41
+r = [pr[0], (k * pr).sum(), m1 / m0]
+print(*np.round(r, 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.1941 1.9048 0.6516</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab12-01/">← Lab 12-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab12-03/">Lab 12-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

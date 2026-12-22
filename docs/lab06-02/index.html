@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06-02: Intervals for a proportion, coverage of Wald</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Intervals for a proportion, coverage of Wald</h1><div class="where">Computer lab 06-02 · Chapter 6, Confidence Intervals · Section 6.4, Intervals for a proportion</div></div>
+<div dir="rtl" lang="ar"><h1>فترات للنسبة وتغطية فترة والد</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">06-02</bdi> · الفصل 6، فترات الثقة · القسم 6.4، فترات النسبة</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch06_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch06_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">y &lt;- 3; n &lt;- 40
+w &lt;- prop.test(y, n,
+  correct = FALSE)$conf.int
+e &lt;- binom.test(y, n)$conf.int
+k &lt;- 0:n; h &lt;- k / n
+o &lt;- abs(h - .075) &lt;=
+  1.96 * sqrt(h * (1 - h) / n)
+v &lt;- sum(dbinom(k[o], n, .075))
+cat(round(c(w, e, v), 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0258 0.1986 0.0157 0.2039 0.8036</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats as st
+n = 40; r = st.binomtest(3, n)
+for m in "wilson", "exact":
+    c = r.proportion_ci(method=m)
+    print(*np.round(tuple(c), 4))
+k = np.arange(n + 1); h = k / n
+o = abs(h - .075) &lt;= 1.96 * np.sqrt(
+    h * (1 - h) / n)
+print(sum(st.binom.pmf(k[o],n,.075)))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0258 0.1986
+0.0157 0.2039
+0.8035712396726871</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab06-01/">← Lab 06-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab06-03/">Lab 06-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10-03: Kolmogorov–Smirnov and Shapiro–Wilk tests</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Kolmogorov–Smirnov and Shapiro–Wilk tests</h1><div class="where">Computer lab 10-03 · Chapter 10, Categorical Data and Goodness of Fit · Section 10.5, Testing normality: Shapiro–Wilk</div></div>
+<div dir="rtl" lang="ar"><h1>اختبارا كولموغوروف–سميرنوف وشابيرو–ويلك</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">10-03</bdi> · الفصل 10، البيانات الفئوية وجودة التوفيق · القسم 10.5، اختبار الطبيعية: شابيرو–ويلك</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch10_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch10_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- c(2.3, 0.8, 5.1, 1.7,
+       3.4, 0.6, 2.9, 4.2)
+k &lt;- ks.test(x, "pexp", 0.25)
+v &lt;- morley$Speed
+s &lt;- shapiro.test(v)
+r &lt;- c(k$statistic, k$p.value,
+       s$statistic, s$p.value)
+cat(round(r, 3), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.279 0.477 0.988 0.514</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+x = [2.3, .8, 5.1, 1.7, 3.4, .6,
+     2.9, 4.2]
+k = stats.kstest(x, "expon",
+                 args=(0, 1 / 0.25))
+v = np.genfromtxt("morley.csv",
+  delimiter=",", skip_header=1)
+s = stats.shapiro(v[:, 2])
+print(*np.round([*k, *s], 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.279 0.477 0.988 0.514</pre></section>
+</div>
+<div class="data"><p><a href="../data/morley.csv" download>morley.csv</a> Michelson’s 100 measurements of the speed of light (km/s, minus 299 000) in five series of 20. R data set morley; Michelson, A. A. (1880).</p><p dir="rtl" lang="ar">قياسات ميكلسون المئة لسرعة الضوء (كم/ث بعد طرح 299000) في خمس مجموعات.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab10-02/">← Lab 10-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab11-01/">Lab 11-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 01-03: A normal Q–Q plot and its correlation</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>A normal Q–Q plot and its correlation</h1><div class="where">Computer lab 01-03 · Chapter 1, From Probability to Inference · Section 1.7, Looking at data before inference</div></div>
+<div dir="rtl" lang="ar"><h1>مخطط <bdi>Q–Q</bdi> طبيعي ومعامل ارتباطه</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">01-03</bdi> · الفصل 1، من الاحتمال إلى الاستدلال · القسم 1.7، النظر في البيانات قبل الاستدلال</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch01_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch01_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- read.csv("morley.csv")$speed
+n &lt;- length(x)
+z &lt;- qnorm((1:n - 0.5) / n)
+y &lt;- sort(x)  # plot(z, y) draws it
+b &lt;- coef(lm(y ~ z))
+cat(round(c(cor(y, z), b), 3), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.993 852.4 78.587</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy.stats import norm
+d = np.loadtxt("morley.csv",
+    delimiter=",", skiprows=1)
+y = np.sort(d[:, 2]); n = y.size
+z = norm.ppf((np.arange(n)+.5)/n)
+b = np.polyfit(z, y, 1)  # slope, b0
+r = np.corrcoef(y, z)[0, 1]
+print(*np.round([r, b[1], b[0]], 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.993 852.4 78.587</pre></section>
+</div>
+<div class="data"><p><a href="../data/morley.csv" download>morley.csv</a> Michelson’s 100 measurements of the speed of light (km/s, minus 299 000) in five series of 20. R data set morley; Michelson, A. A. (1880).</p><p dir="rtl" lang="ar">قياسات ميكلسون المئة لسرعة الضوء (كم/ث بعد طرح 299000) في خمس مجموعات.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab01-02/">← Lab 01-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab02-01/">Lab 02-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

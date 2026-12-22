@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 07-02: The distribution of the p-value</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The distribution of the p-value</h1><div class="where">Computer lab 07-02 · Chapter 7, Foundations of Hypothesis Testing · Section 7.3, The p-value</div></div>
+<div dir="rtl" lang="ar"><h1>توزيع القيمة الاحتمالية</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">07-02</bdi> · الفصل 7، أسس اختبار الفرضيات · القسم 7.3، القيمة الاحتمالية</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch07_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch07_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1); n &lt;- 10; N &lt;- 1e4
+p &lt;- function(mu) replicate(N,
+  t.test(rnorm(n, mu))$p.value)
+p0 &lt;- p(0); p1 &lt;- p(0.8)
+cat(mean(p0 &lt; 0.05),
+    mean(p1 &lt; 0.05), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0482 0.6195</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+rng = np.random.default_rng(1)
+n, N = 10, 10_000
+for mu in 0, 0.8:
+    x = rng.normal(mu, 1, (N, n))
+    t = stats.ttest_1samp(x, 0, 1)
+    print(np.mean(t.pvalue &lt; 0.05))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0447
+0.6134</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab07-01/">← Lab 07-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab07-03/">Lab 07-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

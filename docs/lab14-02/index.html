@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 14-02: Pairwise comparisons of the insect sprays</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Pairwise comparisons of the insect sprays</h1><div class="where">Computer lab 14-02 · Chapter 14, Multiple Testing and Large-Scale Inference · Section 14.3, Controlling the FDR: Benjamini–Hochberg</div></div>
+<div dir="rtl" lang="ar"><h1>المقارنات الثنائية لمبيدات الحشرات</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">14-02</bdi> · الفصل 14، الاختبارات المتعددة والاستدلال الواسع النطاق · القسم 14.3، ضبط معدل الاكتشاف الكاذب: بنياميني–هوخبرغ</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch14_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch14_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- scan("insectsprays.csv",
+          skip = 1, quiet = TRUE)
+g &lt;- rep(LETTERS[1:6], each = 12)
+r &lt;- suppressWarnings(
+  pairwise.wilcox.test(x, g,
+    p.adjust.method = "none"))
+p &lt;- na.omit(c(r$p.value))
+b &lt;- p.adjust(p, "BH")
+cat(sum(p &lt; .05), sum(b &lt; .05))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">10 10</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np, itertools as it
+from scipy import stats as st
+x = np.loadtxt("insectsprays.csv",
+  skiprows=1).reshape(6, 12)
+p = np.array([st.mannwhitneyu(a, b)
+  .pvalue for a, b in
+  it.combinations(x, 2)])
+b = st.false_discovery_control(p)
+print(sum(p &lt; .05), sum(b &lt; .05))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">10 10</pre></section>
+</div>
+<div class="data"><p><a href="../data/insectsprays.csv" download>insectsprays.csv</a> Insect counts for six sprays, 12 plots each, in the order A to F. R data set InsectSprays; Beall, G. (1942), Biometrika 32, 243–262.</p><p dir="rtl" lang="ar">أعداد الحشرات لستة مبيدات، 12 قطعة لكل مبيد، بالترتيب من A إلى F.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab14-01/">← Lab 14-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab14-03/">Lab 14-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

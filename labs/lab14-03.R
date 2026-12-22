@@ -1,0 +1,5 @@
+set.seed(1)
+z <- matrix(rnorm(2e6), nrow = 20)
+s <- apply(z, 2, cumsum) / sqrt(1:20)
+m <- apply(abs(s), 2, max)
+cat(mean(m > 1.96), mean(m > 2.67))

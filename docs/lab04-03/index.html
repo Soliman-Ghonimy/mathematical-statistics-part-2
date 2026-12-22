@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 04-03: Is X independent of S2?</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Is <i class="m" dir="ltr"><span class="ov">X</span></i> independent of <i class="m" dir="ltr">S<sup>2</sup></i>?</h1><div class="where">Computer lab 04-03 · Chapter 4, Sufficiency, Completeness and Optimal Unbiased Estimation · Section 4.6, Ancillary statistics and Basu’s theorem</div></div>
+<div dir="rtl" lang="ar"><h1>هل <i class="m" dir="ltr"><span class="ov">X</span></i> مستقل عن <i class="m" dir="ltr">S<sup>2</sup></i>؟</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">04-03</bdi> · الفصل 4، الكفاية والتمام والتقدير غير المتحيز الأمثل · القسم 4.6، الإحصاءات المساعدة ونظرية باسو</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch04_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch04_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+N &lt;- 1e4; n &lt;- 10
+z &lt;- matrix(rnorm(N * n), N)
+e &lt;- matrix(rexp(N * n), N)
+f &lt;- function(x)
+  cor(rowMeans(x), apply(x, 1, var))
+cat(round(c(f(z), f(e)), 2), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">-0.01 0.69</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+rng = np.random.default_rng(1)
+N, n = 10_000, 10
+z = rng.normal(size=(N, n))
+e = rng.exponential(size=(N, n))
+def f(x):
+    return np.corrcoef(x.mean(1),
+        x.var(1, ddof=1))[0, 1]
+print(round(f(z), 2), round(f(e), 2))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.01 0.7</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab04-02/">← Lab 04-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab05-01/">Lab 05-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 11-03: A permutation test for the wool</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>A permutation test for the wool</h1><div class="where">Computer lab 11-03 · Chapter 11, Nonparametric Methods and Permutation Tests · Section 11.6, Permutation tests</div></div>
+<div dir="rtl" lang="ar"><h1>اختبار تباديل للصوف</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">11-03</bdi> · الفصل 11، الطرق اللامعلمية واختبارات التباديل · القسم 11.6، اختبارات التباديل</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch11_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch11_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">A &lt;- c(26,30,54,25,70,52,51,26,67)
+B &lt;- c(27,14,29,19,29,31,41,20,44)
+x &lt;- c(A, B)
+obs &lt;- mean(A) - mean(B)
+cb &lt;- combn(18, 9)
+D &lt;- apply(cb, 2, function(i)
+  mean(x[i]) - mean(x[-i]))
+p &lt;- mean(abs(D) &gt;= obs - 1e-9)
+cat(ncol(cb), round(obs, 4),
+    round(p, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">48620 16.3333 0.0314</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from itertools import combinations
+x = np.array([26,30,54,25,70,52,51,
+  26,67,27,14,29,19,29,31,41,20,44.])
+obs = x[:9].mean() - x[9:].mean()
+c = combinations(range(18), 9)
+D = [(2*x[list(i)].sum() - x.sum())
+     / 9 for i in c]
+p = np.mean(np.abs(D) &gt;= obs - 1e-9)
+print(len(D), *np.round([obs, p], 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">48620 16.3333 0.0314</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab11-02/">← Lab 11-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab12-01/">Lab 12-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

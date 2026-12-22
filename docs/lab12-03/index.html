@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 12-03: A Gibbs sampler for Michelson’s data</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>A Gibbs sampler for Michelson’s data</h1><div class="where">Computer lab 12-03 · Chapter 12, Bayesian Inference · Section 12.8, Computation by Markov chain Monte Carlo</div></div>
+<div dir="rtl" lang="ar"><h1>مُعايِن جيبس لبيانات ميكلسون</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">12-03</bdi> · الفصل 12، الاستدلال البيزي · القسم 12.8، الحساب بمونت كارلو بسلاسل ماركوف</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch12_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch12_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- read.csv("morley.csv")$speed
+n &lt;- length(x); m &lt;- mean(x)
+s2 &lt;- var(x); mu &lt;- c(); set.seed(1)
+for (i in 1:2e4) {
+  mu[i] &lt;- rnorm(1, m, sqrt(s2 / n))
+  r &lt;- sum((x - mu[i])^2) / 2
+  s2 &lt;- 1 / rgamma(1, n / 2, r)
+}
+q &lt;- quantile(mu, c(.025, .975))
+cat(round(q, 1), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">836.6 868.1</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np, pandas as pd
+x = pd.read_csv("morley.csv").speed
+n, m, s2 = len(x), x.mean(), x.var()
+g = np.random.default_rng(1); mu = []
+for i in range(20000):
+  mu += [g.normal(m, np.sqrt(s2/n))]
+  r = ((x - mu[-1])**2).sum() / 2
+  s2 = 1 / g.gamma(n / 2, 1 / r)
+q = np.quantile(mu, [.025, .975])
+print(*q.round(1))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">836.8 867.8</pre></section>
+</div>
+<div class="data"><p><a href="../data/morley.csv" download>morley.csv</a> Michelson’s 100 measurements of the speed of light (km/s, minus 299 000) in five series of 20. R data set morley; Michelson, A. A. (1880).</p><p dir="rtl" lang="ar">قياسات ميكلسون المئة لسرعة الضوء (كم/ث بعد طرح 299000) في خمس مجموعات.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab12-02/">← Lab 12-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab13-01/">Lab 13-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

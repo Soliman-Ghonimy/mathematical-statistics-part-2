@@ -1,0 +1,70 @@
+---
+title: "Chapter 7: Foundations of Hypothesis Testing"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 7: أسس اختبار الفرضيات**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+## Size and power of the welds test
+
+Lab `lab07-01`, Section 7.2
+
+<div dir="rtl">
+
+**حجم اختبار الوصلات وقوته**، القسم 7.2
+
+</div>
+
+```{r lab07-01}
+n <- 40; c <- 3
+size <- 1 - pbinom(c - 1, n, 0.02)
+pow <- 1 - pbinom(c - 1, n,
+                  c(0.075, 0.10))
+cat(round(c(size, pow), 4), "\n")
+```
+
+## The distribution of the p-value
+
+Lab `lab07-02`, Section 7.3
+
+<div dir="rtl">
+
+**توزيع القيمة الاحتمالية**، القسم 7.3
+
+</div>
+
+```{r lab07-02}
+set.seed(1); n <- 10; N <- 1e4
+p <- function(mu) replicate(N,
+  t.test(rnorm(n, mu))$p.value)
+p0 <- p(0); p1 <- p(0.8)
+cat(mean(p0 < 0.05),
+    mean(p1 < 0.05), "\n")
+```
+
+## Power and sample size for a $t$ test
+
+Lab `lab07-03`, Section 7.5
+
+<div dir="rtl">
+
+**القوة وحجم العيّنة لاختبار $t$**، القسم 7.5
+
+</div>
+
+```{r lab07-03}
+pw <- function(n) {
+  d <- -1.5 * sqrt(n) / 1.6
+  pt(qt(0.05, n - 1), n - 1, ncp = d)
+}
+r <- c(pw(10), pw(12))
+cat(round(r, 4), "\n")
+```

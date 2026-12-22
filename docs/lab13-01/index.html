@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 13-01: The bootstrap standard error of a median</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The bootstrap standard error of a median</h1><div class="where">Computer lab 13-01 · Chapter 13, Resampling Methods · Section 13.1, The bootstrap idea</div></div>
+<div dir="rtl" lang="ar"><h1>الخطأ المعياري للوسيط بالبوتستراب</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">13-01</bdi> · الفصل 13، طرق إعادة المعاينة · القسم 13.1، فكرة البوتستراب</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch13_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch13_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- scan("repair.csv", quiet = TRUE)
+set.seed(1)
+b &lt;- replicate(10000, {
+  s &lt;- sample(x, replace = TRUE)
+  c(median(s), mean(s))
+})
+cat(round(apply(b, 1, sd), 2), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.71 0.64</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+x = np.loadtxt("repair.csv")
+g = np.random.default_rng(1)
+s = g.choice(x, (10000, len(x)))
+r = [np.median(s, 1).std(ddof=1),
+     s.mean(1).std(ddof=1)]
+print(*np.round(r, 2))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.72 0.64</pre></section>
+</div>
+<div class="data"><p><a href="../data/repair.csv" download>repair.csv</a> Twelve repair times of a machine, in hours. Illustrative data, written for the book.</p><p dir="rtl" lang="ar">اثنا عشر زمن إصلاح لآلة بالساعات. بيانات توضيحية كُتبت للكتاب.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab12-03/">← Lab 12-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab13-02/">Lab 13-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

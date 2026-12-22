@@ -1,0 +1,77 @@
+---
+title: "Chapter 6: Confidence Intervals"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 6: فترات الثقة**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+## $t$ intervals for one, two and paired samples
+
+Lab `lab06-01`, Section 6.3
+
+<div dir="rtl">
+
+**فترات $t$ لعيّنة واحدة ولعيّنتين وللأزواج**، القسم 6.3
+
+</div>
+
+```{r lab06-01}
+x <- c(31.2, 28.7, 33.5, 30.1, 29.8,
+       32.4, 27.9, 31.0, 30.6, 29.3)
+d <- MASS::shoes$B - MASS::shoes$A
+r <- c(t.test(x)$conf.int,
+       t.test(d)$conf.int)
+cat(round(r, 3), "\n")
+```
+
+## Intervals for a proportion, coverage of Wald
+
+Lab `lab06-02`, Section 6.4
+
+<div dir="rtl">
+
+**فترات للنسبة وتغطية فترة والد**، القسم 6.4
+
+</div>
+
+```{r lab06-02}
+y <- 3; n <- 40
+w <- prop.test(y, n,
+  correct = FALSE)$conf.int
+e <- binom.test(y, n)$conf.int
+k <- 0:n; h <- k / n
+o <- abs(h - .075) <=
+  1.96 * sqrt(h * (1 - h) / n)
+v <- sum(dbinom(k[o], n, .075))
+cat(round(c(w, e, v), 4), "\n")
+```
+
+## The likelihood-ratio interval by root finding
+
+Lab `lab06-03`, Section 6.5
+
+<div dir="rtl">
+
+**فترة نسبة الإمكان بإيجاد الجذور**، القسم 6.5
+
+</div>
+
+```{r lab06-03}
+r <- 20; T <- 2194.4; m <- r / T
+f <- function(l) 2 * (r * log(m / l)
+  - r + l * T) - qchisq(.95, 1)
+u <- function(i) uniroot(f, i,
+  tol = 1e-10)$root
+lo <- u(c(1e-4, m))
+hi <- u(c(m, .05))
+cat(signif(c(lo, hi, 1/hi, 1/lo), 4),
+    "\n")
+```

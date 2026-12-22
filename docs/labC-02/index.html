@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab C-02: Standard errors from the Hessian</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Standard errors from the Hessian</h1><div class="where">Computer lab C-02 · Appendix C, Numerical Optimisation in R and Python · Section C.5, Standard errors from the curvature</div></div>
+<div dir="rtl" lang="ar"><h1>الأخطاء المعيارية من مصفوفة هِسّه</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">C-02</bdi> · الملحق C، التحسين العددي بلغتي <bdi>R</bdi> و<bdi>Python</bdi> · القسم C.5، الأخطاء المعيارية من الانحناء</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/appC_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/appC_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- scan("repair.csv", quiet = TRUE)
+nll &lt;- function(p) -sum(dgamma(x,
+  p[1], p[2], log = TRUE))
+r &lt;- optim(c(3, 1), nll,
+  method = "L-BFGS-B", lower = 1e-6)
+H &lt;- optimHess(r$par, nll)
+se &lt;- sqrt(diag(solve(H)))
+cat(round(c(r$par, se), 3), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">3.574 0.881 1.396 0.369</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np, scipy.stats as st
+from scipy.special import polygamma
+x = np.loadtxt("repair.csv"); n = 12
+a, _, s = st.gamma.fit(x, floc=0)
+lam = 1 / s
+J = n * np.array([[polygamma(1, a),
+  -1/lam], [-1/lam, a / lam**2]])
+V = np.linalg.inv(J)
+se = np.sqrt(V.diagonal())
+print(*np.round([a, lam, *se], 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">3.574 0.881 1.396 0.369</pre></section>
+</div>
+<div class="data"><p><a href="../data/repair.csv" download>repair.csv</a> Twelve repair times of a machine, in hours. Illustrative data, written for the book.</p><p dir="rtl" lang="ar">اثنا عشر زمن إصلاح لآلة بالساعات. بيانات توضيحية كُتبت للكتاب.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../labC-01/">← Lab C-01</a><a href="../">All labs · كل المختبرات</a><span></span></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

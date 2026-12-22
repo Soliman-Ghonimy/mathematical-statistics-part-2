@@ -1,0 +1,63 @@
+---
+title: "Appendix C: Numerical Optimisation in R and Python"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الملحق C: التحسين العددي بلغتي R وPython**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("repair.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## The gamma MLE with a general optimiser
+
+Lab `labC-01`, Section C.3
+
+<div dir="rtl">
+
+**تقدير الإمكان الأعظم لجاما بمحسِّن عام**، القسم C.3
+
+</div>
+
+```{r labC-01}
+x <- scan("repair.csv", quiet = TRUE)
+nll <- function(p) -sum(dgamma(x,
+  exp(p[1]), exp(p[2]), log = TRUE))
+r <- optim(c(0, 0), nll,
+  method = "BFGS")
+v <- c(exp(r$par), -r$value)
+cat(round(v, 3), r$convergence, "\n")
+```
+
+## Standard errors from the Hessian
+
+Lab `labC-02`, Section C.5
+
+<div dir="rtl">
+
+**الأخطاء المعيارية من مصفوفة هِسّه**، القسم C.5
+
+</div>
+
+```{r labC-02}
+x <- scan("repair.csv", quiet = TRUE)
+nll <- function(p) -sum(dgamma(x,
+  p[1], p[2], log = TRUE))
+r <- optim(c(3, 1), nll,
+  method = "L-BFGS-B", lower = 1e-6)
+H <- optimHess(r$par, nll)
+se <- sqrt(diag(solve(H)))
+cat(round(c(r$par, se), 3), "\n")
+```

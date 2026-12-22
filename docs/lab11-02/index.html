@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 11-02: Mann–Whitney and Kruskal–Wallis tests</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Mann–Whitney and Kruskal–Wallis tests</h1><div class="where">Computer lab 11-02 · Chapter 11, Nonparametric Methods and Permutation Tests · Section 11.4, The Kruskal–Wallis test</div></div>
+<div dir="rtl" lang="ar"><h1>اختبارا مان–ويتني وكروسكال–واليس</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">11-02</bdi> · الفصل 11، الطرق اللامعلمية واختبارات التباديل · القسم 11.4، اختبار كروسكال–واليس</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch11_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch11_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">aq &lt;- na.omit(airquality[, c(1, 5)])
+o5 &lt;- aq$Ozone[aq$Month == 5]
+o8 &lt;- aq$Ozone[aq$Month == 8]
+m &lt;- wilcox.test(o5, o8,
+                 exact = FALSE)
+k &lt;- kruskal.test(count ~ spray,
+                  InsectSprays)
+r &lt;- c(m$statistic, m$p.value,
+       k$statistic, k$p.value)
+cat(signif(r, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">127.5 0.0001208 54.69 1.511e-10</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">from numpy import genfromtxt
+from scipy import stats
+L = lambda f: genfromtxt(f,
+    delimiter=",", skip_header=1)
+oz = L("ozone58.csv")
+m = stats.mannwhitneyu(*oz.T)
+c = L("insectsprays.csv")
+k = stats.kruskal(*c.reshape(6, 12))
+for v in [*m, *k]: print(f"{v:.4g}")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">127.5
+0.0001208
+54.69
+1.511e-10</pre></section>
+</div>
+<div class="data"><p><a href="../data/insectsprays.csv" download>insectsprays.csv</a> Insect counts for six sprays, 12 plots each, in the order A to F. R data set InsectSprays; Beall, G. (1942), Biometrika 32, 243–262.</p><p dir="rtl" lang="ar">أعداد الحشرات لستة مبيدات، 12 قطعة لكل مبيد، بالترتيب من A إلى F.</p><p><a href="../data/ozone58.csv" download>ozone58.csv</a> Daily ozone in New York in 1973 (ppb): 26 days of May and 26 of August. Taken from the R data set airquality (days with data).</p><p dir="rtl" lang="ar">الأوزون اليومي في نيويورك سنة 1973: 26 يوماً من مايو و26 يوماً من أغسطس.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab11-01/">← Lab 11-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab11-03/">Lab 11-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

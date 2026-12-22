@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06-03: The likelihood-ratio interval by root finding</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The likelihood-ratio interval by root finding</h1><div class="where">Computer lab 06-03 · Chapter 6, Confidence Intervals · Section 6.5, Large-sample intervals: Wald, score and likelihood ratio</div></div>
+<div dir="rtl" lang="ar"><h1>فترة نسبة الإمكان بإيجاد الجذور</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">06-03</bdi> · الفصل 6، فترات الثقة · القسم 6.5، فترات العيّنات الكبيرة: والد والدرجة ونسبة الإمكان</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch06_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch06_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">r &lt;- 20; T &lt;- 2194.4; m &lt;- r / T
+f &lt;- function(l) 2 * (r * log(m / l)
+  - r + l * T) - qchisq(.95, 1)
+u &lt;- function(i) uniroot(f, i,
+  tol = 1e-10)$root
+lo &lt;- u(c(1e-4, m))
+hi &lt;- u(c(m, .05))
+cat(signif(c(lo, hi, 1/hi, 1/lo), 4),
+    "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.005681 0.01371 72.93 176</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">from math import log
+from scipy import optimize, stats
+r, T = 20, 2194.4; m = r / T
+c = stats.chi2.ppf(.95, 1)
+f = lambda l: 2*(r*log(m/l) - r
+                 + l*T) - c
+lo = optimize.brentq(f, 1e-4, m)
+hi = optimize.brentq(f, m, .05)
+v = [lo, hi, 1/hi, 1/lo]
+print(*['%.4g' % x for x in v])</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.005681 0.01371 72.93 176</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab06-02/">← Lab 06-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab07-01/">Lab 07-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

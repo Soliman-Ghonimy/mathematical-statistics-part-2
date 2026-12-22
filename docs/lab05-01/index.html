@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 05-01: How normal is the MLE?</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>How normal is the MLE?</h1><div class="where">Computer lab 05-01 · Chapter 5, Asymptotic Theory of Estimation · Section 5.1, Consistency and asymptotic normality of the MLE</div></div>
+<div dir="rtl" lang="ar"><h1>إلى أي حد يكون مقدِّر الإمكان الأعظم طبيعياً؟</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">05-01</bdi> · الفصل 5، النظرية التقاربية للتقدير · القسم 5.1، اتساق مقدِّر الإمكان الأعظم وطبيعيته التقاربية</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch05_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch05_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+for (n in c(8, 50)) {
+  x &lt;- rexp(1e4 * n)
+  l &lt;- 1 / rowMeans(matrix(x, 1e4))
+  w &lt;- abs(l - 1) &lt; 1.96*l / sqrt(n)
+  r &lt;- c(mean(l), sd(l), mean(w))
+  cat(n, round(r, 3), "\n")
+}</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">8 1.139 0.464 0.955 
+50 1.02 0.147 0.95</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+g = np.random.default_rng(1)
+e = g.exponential
+for n in (8, 50):
+    x = e(size=(10**4, n))
+    l = 1 / x.mean(1)
+    w = abs(l - 1) &lt; 1.96*l / n**.5
+    r = [l.mean(), l.std(ddof=1),
+         w.mean()]
+    print(n, *np.round(r, 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">8 1.146 0.466 0.957
+50 1.024 0.148 0.951</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab04-03/">← Lab 04-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab05-02/">Lab 05-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

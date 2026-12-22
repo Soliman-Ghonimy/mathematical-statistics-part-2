@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 09-02: Two proportions: z test and Fisher’s exact test</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Two proportions: <i class="m" dir="ltr">z</i> test and Fisher’s exact test</h1><div class="where">Computer lab 09-02 · Chapter 9, Tests for Parameters in Practice · Section 9.4, Proportions: one and two populations</div></div>
+<div dir="rtl" lang="ar"><h1>نسبتان: اختبار <i class="m" dir="ltr">z</i> واختبار فيشر الدقيق</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">09-02</bdi> · الفصل 9، اختبارات المعلمات في التطبيق · القسم 9.4، النسب: مجتمع واحد ومجتمعان</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch09_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch09_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">m &lt;- matrix(c(3, 37, 10, 40), 2)
+z &lt;- prop.test(c(3, 10), c(40, 50),
+               correct = FALSE)
+f &lt;- fisher.test(m)
+cat(round(c(sqrt(z$statistic),
+  z$p.value, f$p.value), 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">1.6762 0.0937 0.133</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats as st
+y, n = np.array([3, 10]), [40, 50]
+p = y / n; q = y.sum() / sum(n)
+z = (p[0] - p[1]) / np.sqrt(
+    q * (1 - q) * (1/40 + 1/50))
+f = st.fisher_exact([[3,10],[37,40]])
+pz = 2 * st.norm.sf(abs(z))
+r = [abs(z), pz, f.pvalue]
+print(*np.round(r, 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">1.6762 0.0937 0.133</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab09-01/">← Lab 09-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab09-03/">Lab 09-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

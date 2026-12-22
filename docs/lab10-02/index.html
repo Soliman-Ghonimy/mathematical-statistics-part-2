@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10-02: A contingency table: the Titanic</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>A contingency table: the Titanic</h1><div class="where">Computer lab 10-02 · Chapter 10, Categorical Data and Goodness of Fit · Section 10.2, Contingency tables: independence and homogeneity</div></div>
+<div dir="rtl" lang="ar"><h1>جدول توافق: تيتانيك</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">10-02</bdi> · الفصل 10، البيانات الفئوية وجودة التوفيق · القسم 10.2، جداول التوافق: الاستقلال والتجانس</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch10_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch10_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">T &lt;- apply(Titanic, c(1, 4), sum)
+ct &lt;- chisq.test(T)
+r &lt;- c(ct$statistic, ct$parameter,
+       ct$stdres[, "Yes"])
+cat(round(r, 2), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">190.4 3 12.59 3.52 -4.89 -6.87</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+T = np.array([[122, 203], [167, 118],
+      [528, 178], [673, 212]])
+X2,p,df,E = stats.chi2_contingency(T)
+n = T.sum(); c = T.sum(0) / n
+r = T.sum(1, keepdims=1) / n
+z = (T - E) / (E*(1-r)*(1-c))**.5
+r = [X2, int(df), *z[:, 1]]
+print(*np.round(r, 2))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">190.4 3.0 12.59 3.52 -4.89 -6.87</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab10-01/">← Lab 10-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab10-03/">Lab 10-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

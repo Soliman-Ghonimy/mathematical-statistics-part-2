@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 07-03: Power and sample size for a t test</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Power and sample size for a <i class="m" dir="ltr">t</i> test</h1><div class="where">Computer lab 07-03 · Chapter 7, Foundations of Hypothesis Testing · Section 7.5, Power and sample size</div></div>
+<div dir="rtl" lang="ar"><h1>القوة وحجم العيّنة لاختبار <i class="m" dir="ltr">t</i></h1><div class="where">مختبر حاسوبي <bdi dir="ltr">07-03</bdi> · الفصل 7، أسس اختبار الفرضيات · القسم 7.5، القوة وحجم العيّنة</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch07_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch07_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">pw &lt;- function(n) {
+  d &lt;- -1.5 * sqrt(n) / 1.6
+  pt(qt(0.05, n - 1), n - 1, ncp = d)
+}
+r &lt;- c(pw(10), pw(12))
+cat(round(r, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.8614 0.9183</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">from scipy import stats
+def pw(n):
+    d = -1.5 * n**0.5 / 1.6
+    c = stats.t.ppf(0.05, n - 1)
+    return stats.nct.cdf(c, n - 1, d)
+r = [pw(10), pw(12)]
+print(*[round(v, 4) for v in r])</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.8614 0.9183</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab07-02/">← Lab 07-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab08-01/">Lab 08-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

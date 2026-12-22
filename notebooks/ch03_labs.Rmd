@@ -1,0 +1,76 @@
+---
+title: "Chapter 3: Properties of Estimators"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 3: خصائص المقدِّرات**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+## The three divisors of the sample variance
+
+Lab `lab03-01`, Section 3.1
+
+<div dir="rtl">
+
+**المقسومات عليها الثلاثة لتباين العيّنة**، القسم 3.1
+
+</div>
+
+```{r lab03-01}
+set.seed(1)
+n <- 10; N <- 1e4
+x <- matrix(rnorm(N * n), N)
+Q <- rowSums((x - rowMeans(x))^2)
+m <- sapply(c(n - 1, n, n + 1),
+  function(d) mean((Q / d - 1)^2))
+cat(round(m, 4), "\n")
+```
+
+## Mean against median by simulation
+
+Lab `lab03-02`, Section 3.3
+
+<div dir="rtl">
+
+**المتوسط مقابل الوسيط بالمحاكاة**، القسم 3.3
+
+</div>
+
+```{r lab03-02}
+set.seed(1)
+N <- 1e4; n <- 11
+f <- function(x) var(rowMeans(x)) /
+  var(apply(x, 1, median))
+z <- matrix(rnorm(N * n), N)
+s <- sample(c(-1, 1), N * n, TRUE)
+u <- matrix(rexp(N * n) * s, N)
+cat(round(c(f(z), f(u)), 2), "\n")
+```
+
+## The James–Stein estimator
+
+Lab `lab03-03`, Section 3.6
+
+<div dir="rtl">
+
+**مقدِّر جيمس–شتاين**، القسم 3.6
+
+</div>
+
+```{r lab03-03}
+set.seed(1)
+k <- 5; N <- 1e4
+x <- matrix(rnorm(N * k, 1), N)
+s <- rowSums(x^2)
+js <- (1 - (k - 2) / s) * x
+r <- c(mean(rowSums((x - 1)^2)),
+       mean(rowSums((js - 1)^2)))
+cat(round(r, 2), "\n")
+```

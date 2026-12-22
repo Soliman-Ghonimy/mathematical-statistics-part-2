@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 14-03: The cost of peeking</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The cost of peeking</h1><div class="where">Computer lab 14-03 · Chapter 14, Multiple Testing and Large-Scale Inference · Section 14.4, A/B testing and the peeking problem</div></div>
+<div dir="rtl" lang="ar"><h1>كلفة النظر المتكرر</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">14-03</bdi> · الفصل 14، الاختبارات المتعددة والاستدلال الواسع النطاق · القسم 14.4، اختبارات <bdi>A/B</bdi> ومشكلة النظر المتكرر</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch14_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch14_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+z &lt;- matrix(rnorm(2e6), nrow = 20)
+s &lt;- apply(z, 2, cumsum) / sqrt(1:20)
+m &lt;- apply(abs(s), 2, max)
+cat(mean(m &gt; 1.96), mean(m &gt; 2.67))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.24678 0.04893</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+g = np.random.default_rng(1)
+z = g.normal(size=(100000, 20))
+k = np.sqrt(np.arange(1, 21))
+m = np.abs(z.cumsum(1) / k).max(1)
+print(np.mean(m &gt; 1.96),
+      np.mean(m &gt; 2.67))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.2456 0.0493</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab14-02/">← Lab 14-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab15-01/">Lab 15-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

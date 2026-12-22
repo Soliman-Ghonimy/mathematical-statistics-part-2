@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03-01: The three divisors of the sample variance</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The three divisors of the sample variance</h1><div class="where">Computer lab 03-01 · Chapter 3, Properties of Estimators · Section 3.1, Bias and mean squared error</div></div>
+<div dir="rtl" lang="ar"><h1>المقسومات عليها الثلاثة لتباين العيّنة</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">03-01</bdi> · الفصل 3، خصائص المقدِّرات · القسم 3.1، التحيز ومتوسط مربعات الخطأ</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch03_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch03_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+n &lt;- 10; N &lt;- 1e4
+x &lt;- matrix(rnorm(N * n), N)
+Q &lt;- rowSums((x - rowMeans(x))^2)
+m &lt;- sapply(c(n - 1, n, n + 1),
+  function(d) mean((Q / d - 1)^2))
+cat(round(m, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.2226 0.1889 0.1798</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+rng = np.random.default_rng(1)
+n, N = 10, 10_000
+x = rng.normal(size=(N, n))
+Q = x.var(1) * n
+m = [np.mean((Q / d - 1)**2)
+     for d in (n - 1, n, n + 1)]
+print(*np.round(m, 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.2228 0.1912 0.1833</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab02-05/">← Lab 02-05</a><a href="../">All labs · كل المختبرات</a><a href="../lab03-02/">Lab 03-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

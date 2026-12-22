@@ -1,0 +1,74 @@
+---
+title: "Chapter 8: Optimal Tests and Likelihood Ratio Tests"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 8: الاختبارات المثلى واختبارات نسبة الإمكان**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+## The Neyman–Pearson test for the welds
+
+Lab `lab08-01`, Section 8.1
+
+<div dir="rtl">
+
+**اختبار نيمان–بيرسون للوصلات**، القسم 8.1
+
+</div>
+
+```{r lab08-01}
+a <- 1 - pbinom(2, 40, .02)
+g <- (0.05 - a) / dbinom(2, 40, .02)
+pw <- 1 - pbinom(2, 40, .075) +
+  g * dbinom(2, 40, .075)
+cat(round(c(g, pw), 4), "\n")
+```
+
+## A likelihood-ratio test: exponential against gamma
+
+Lab `lab08-02`, Section 8.5
+
+<div dir="rtl">
+
+**اختبار نسبة إمكان: الأسي مقابل جاما**، القسم 8.5
+
+</div>
+
+```{r lab08-02}
+x <- c(2.3, 0.8, 5.1, 1.7,
+       3.4, 0.6, 2.9, 4.2)
+nl <- function(p) -sum(dgamma(x,
+  exp(p[1]), exp(p[2]), log = TRUE))
+lg <- -optim(c(0, 0), nl)$value
+le <- sum(dexp(x, 1 / mean(x),
+               log = TRUE))
+W <- 2 * (lg - le)
+p <- 1 - pchisq(W, 1)
+cat(round(c(lg, le, W, p), 3), "\n")
+```
+
+## Wald, score and likelihood-ratio statistics
+
+Lab `lab08-03`, Section 8.6
+
+<div dir="rtl">
+
+**إحصاءات والد والدرجة ونسبة الإمكان**، القسم 8.6
+
+</div>
+
+```{r lab08-03}
+y <- 3; n <- 40; p <- y/n; p0 <- .02
+w <- (p - p0)^2 * n / (p * (1 - p))
+s <- (p - p0)^2 * n / (p0 * (1 - p0))
+l <- 2 * (y * log(p / p0) + (n - y) *
+  log((1 - p) / (1 - p0)))
+cat(round(c(w, s, l), 4), "\n")
+```

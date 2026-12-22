@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02-05: EM for censored exponential lifetimes</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>EM for censored exponential lifetimes</h1><div class="where">Computer lab 02-05 · Chapter 2, Methods of Estimation · Section 2.7, The EM algorithm</div></div>
+<div dir="rtl" lang="ar"><h1>خوارزمية التوقع–التعظيم لأعمار أسية مراقَبة</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">02-05</bdi> · الفصل 2، طرق التقدير · القسم 2.7، خوارزمية التوقع–التعظيم</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">d &lt;- read.csv("bearings.csv")
+tf &lt;- d$time[d$failed == 1]
+cc &lt;- d$time[d$failed == 0]
+n &lt;- nrow(d); lam &lt;- 1 / mean(tf)
+for (k in 1:30)            # EM steps
+  lam &lt;- n/(sum(tf)+sum(cc + 1/lam))
+cat(signif(c(lam, length(tf) /
+  sum(d$time)), 5), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0091141 0.0091141</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+t, f = np.loadtxt("bearings.csv",
+    delimiter=",", skiprows=1).T
+tf, cc = t[f == 1], t[f == 0]
+lam = 1 / tf.mean()
+for k in range(30):        # EM steps
+    lam = len(t) / (tf.sum() +
+        (cc + 1/lam).sum())
+r = len(tf) / t.sum()      # r / T
+print("%.5g %.5g" % (lam, r))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0091141 0.0091141</pre></section>
+</div>
+<div class="data"><p><a href="../data/bearings.csv" download>bearings.csv</a> Endurance of 24 deep-groove ball bearings, in millions of revolutions; failed = 1 for a failure, 0 for a censored life. Lieblein, J. and Zelen, M. (1956), Journal of Research of the National Bureau of Standards 57(5), 273–316, Table B-5.</p><p dir="rtl" lang="ar">أعمار 24 محملاً كروياً بملايين الدورات. والعمود failed فيه 1 للعطل و0 للعمر المراقَب.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab02-04/">← Lab 02-04</a><a href="../">All labs · كل المختبرات</a><a href="../lab03-01/">Lab 03-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

@@ -1,0 +1,83 @@
+---
+title: "Chapter 1: From Probability to Inference"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 1: من الاحتمال إلى الاستدلال**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("morley.csv", "nile.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## The sampling distribution of a sample mean
+
+Lab `lab01-01`, Section 1.3
+
+<div dir="rtl">
+
+**توزيع المعاينة لمتوسط العيّنة**، القسم 1.3
+
+</div>
+
+```{r lab01-01}
+set.seed(1)
+N <- 1e4; n <- 5
+x <- matrix(rexp(N * n), N)
+m <- rowMeans(x)
+r <- c(mean(m), sd(m),
+       mean(m > 1.5),
+       1 - pgamma(1.5, n, n))
+cat(round(r, 4), "\n")
+```
+
+## The ECDF and plug-in estimates
+
+Lab `lab01-02`, Section 1.5
+
+<div dir="rtl">
+
+**دالة التوزيع التجريبية وتقديرات التعويض**، القسم 1.5
+
+</div>
+
+```{r lab01-02}
+x <- read.csv("nile.csv")$flow
+Fn <- ecdf(x)
+p <- c(.25, .5, .75)
+q <- quantile(x, p, type = 1)
+n <- length(x)
+e <- sqrt(log(40) / (2 * n))
+cat(mean(x), Fn(800), q,
+    round(e, 4), "\n")
+```
+
+## A normal Q–Q plot and its correlation
+
+Lab `lab01-03`, Section 1.7
+
+<div dir="rtl">
+
+**مخطط Q–Q طبيعي ومعامل ارتباطه**، القسم 1.7
+
+</div>
+
+```{r lab01-03}
+x <- read.csv("morley.csv")$speed
+n <- length(x)
+z <- qnorm((1:n - 0.5) / n)
+y <- sort(x)  # plot(z, y) draws it
+b <- coef(lm(y ~ z))
+cat(round(c(cor(y, z), b), 3), "\n")
+```

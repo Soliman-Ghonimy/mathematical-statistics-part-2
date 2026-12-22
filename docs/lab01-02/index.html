@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 01-02: The ECDF and plug-in estimates</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The ECDF and plug-in estimates</h1><div class="where">Computer lab 01-02 · Chapter 1, From Probability to Inference · Section 1.5, The ECDF and the plug-in principle</div></div>
+<div dir="rtl" lang="ar"><h1>دالة التوزيع التجريبية وتقديرات التعويض</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">01-02</bdi> · الفصل 1، من الاحتمال إلى الاستدلال · القسم 1.5، دالة التوزيع التجريبية ومبدأ التعويض</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch01_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch01_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- read.csv("nile.csv")$flow
+Fn &lt;- ecdf(x)
+p &lt;- c(.25, .5, .75)
+q &lt;- quantile(x, p, type = 1)
+n &lt;- length(x)
+e &lt;- sqrt(log(40) / (2 * n))
+cat(mean(x), Fn(800), q,
+    round(e, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">919.35 0.26 797 890 1030 0.1358</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+d = np.loadtxt("nile.csv",
+    delimiter=",", skiprows=1)
+x = d[:, 1]
+p = [.25, .5, .75]
+q = np.quantile(x, p,
+        method="inverted_cdf")
+e = np.log(40) / (2 * x.size)
+print(x.mean(), np.mean(x &lt;= 800),
+      *q, round(np.sqrt(e), 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">919.35 0.26 797.0 890.0 1030.0 0.1358</pre></section>
+</div>
+<div class="data"><p><a href="../data/nile.csv" download>nile.csv</a> Annual flow of the Nile at Aswan, 1871–1970, in units of 100 million cubic metres. R data set Nile; Cobb, G. W. (1978), Biometrika 65(2), 243–251.</p><p dir="rtl" lang="ar">التصريف السنوي للنيل عند أسوان من 1871 إلى 1970 بمئات ملايين الأمتار المكعبة.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab01-01/">← Lab 01-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab01-03/">Lab 01-03 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

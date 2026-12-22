@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02-07: The sampling distributions of the MME and the MLE</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The sampling distributions of the MME and the MLE</h1><div class="where">Computer lab 02-07 · Chapter 2, Methods of Estimation · Section 2.2, Likelihood and maximum likelihood</div></div>
+<div dir="rtl" lang="ar"><h1>توزيعا المعاينة للمقدِّرين</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">02-07</bdi> · الفصل 2، طرق التقدير · القسم 2.2، الإمكان والإمكان الأعظم</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+th &lt;- 10; n &lt;- 5; N &lt;- 1e4
+x &lt;- matrix(runif(N*n, 0, th), N)
+e1 &lt;- 2 * rowMeans(x) - th  # MME
+e2 &lt;- apply(x, 1, max) - th # MLE
+cat(round(c(mean(e1), mean(e2),
+  mean(e1^2), mean(e2^2)), 3), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.006 -1.669 6.749 4.803</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+rng = np.random.default_rng(1)
+th, n, N = 10, 5, 10_000
+x = rng.uniform(0, th, (N, n))
+e1 = 2 * x.mean(1) - th  # MME
+e2 = x.max(1) - th       # MLE
+r = [e1.mean(), e2.mean(),
+     np.mean(e1**2), np.mean(e2**2)]
+print(*np.round(r, 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.001 -1.682 6.887 4.857</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab02-01/">← Lab 02-01</a><a href="../">All labs · كل المختبرات</a><a href="../lab02-02/">Lab 02-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

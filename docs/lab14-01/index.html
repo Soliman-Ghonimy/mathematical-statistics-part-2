@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 14-01: Bonferroni, Holm and Benjamini–Hochberg</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Bonferroni, Holm and Benjamini–Hochberg</h1><div class="where">Computer lab 14-01 · Chapter 14, Multiple Testing and Large-Scale Inference · Section 14.2, Controlling the FWER: Bonferroni and Holm</div></div>
+<div dir="rtl" lang="ar"><h1>بونفيروني وهولم وبنياميني–هوخبرغ</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">14-01</bdi> · الفصل 14، الاختبارات المتعددة والاستدلال الواسع النطاق · القسم 14.2، ضبط معدل الخطأ العائلي: بونفيروني وهولم</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch14_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch14_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">p &lt;- c(0.001, 0.004, 0.006, 0.012,
+       0.020, 0.028, 0.041, 0.10,
+       0.31, 0.62)
+m &lt;- c("bonferroni", "holm", "BH")
+n &lt;- sapply(m, function(k)
+  sum(p.adjust(p, k) &lt;= 0.05))
+cat(n, "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">2 3 6</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+p = np.array([0.001, 0.004, 0.006,
+  0.012, 0.020, 0.028, 0.041, 0.10,
+  0.31, 0.62]); m = len(p)
+bon = (p * m &lt;= 0.05).sum()
+k = np.arange(m, 0, -1)
+hol = np.cumprod(p &lt;= 0.05 / k).sum()
+bh = stats.false_discovery_control(p)
+print(bon, hol, (bh &lt;= 0.05).sum())</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">2 3 6</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab13-03/">← Lab 13-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab14-02/">Lab 14-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

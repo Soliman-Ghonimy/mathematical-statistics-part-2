@@ -1,0 +1,83 @@
+---
+title: "Chapter 13: Resampling Methods"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 13: طرق إعادة المعاينة**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("cars.csv", "repair.csv", "trees.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## The bootstrap standard error of a median
+
+Lab `lab13-01`, Section 13.1
+
+<div dir="rtl">
+
+**الخطأ المعياري للوسيط بالبوتستراب**، القسم 13.1
+
+</div>
+
+```{r lab13-01}
+x <- scan("repair.csv", quiet = TRUE)
+set.seed(1)
+b <- replicate(10000, {
+  s <- sample(x, replace = TRUE)
+  c(median(s), mean(s))
+})
+cat(round(apply(b, 1, sd), 2), "\n")
+```
+
+## A percentile interval for a correlation
+
+Lab `lab13-02`, Section 13.3
+
+<div dir="rtl">
+
+**فترة المئينيات لمعامل ارتباط**، القسم 13.3
+
+</div>
+
+```{r lab13-02}
+d <- read.csv("trees.csv")
+set.seed(1)
+r <- replicate(10000, {
+  i <- sample(31, replace = TRUE)
+  cor(d$Height[i], d$Volume[i])
+})
+q <- quantile(r, c(0.025, 0.975))
+cat(round(c(sd(r), q), 3), "\n")
+```
+
+## Leave-one-out cross-validation
+
+Lab `lab13-03`, Section 13.6
+
+<div dir="rtl">
+
+**التحقق المتقاطع بترك واحدة**، القسم 13.6
+
+</div>
+
+```{r lab13-03}
+cv <- sapply(1:3, function(k) {
+  f <- lm(dist ~ poly(speed, k),
+          data = cars)
+  h <- hatvalues(f)
+  mean((resid(f) / (1 - h))^2)
+})
+cat(round(cv, 2), "\n")
+```

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 13-03: Leave-one-out cross-validation</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>Leave-one-out cross-validation</h1><div class="where">Computer lab 13-03 · Chapter 13, Resampling Methods · Section 13.6, Cross-validation: a bridge to machine learning</div></div>
+<div dir="rtl" lang="ar"><h1>التحقق المتقاطع بترك واحدة</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">13-03</bdi> · الفصل 13، طرق إعادة المعاينة · القسم 13.6، التحقق المتقاطع: جسر إلى تعلم الآلة</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch13_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch13_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">cv &lt;- sapply(1:3, function(k) {
+  f &lt;- lm(dist ~ poly(speed, k),
+          data = cars)
+  h &lt;- hatvalues(f)
+  mean((resid(f) / (1 - h))^2)
+})
+cat(round(cv, 2), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">246.41 243.03 246.83</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+d = np.loadtxt("cars.csv",
+  delimiter=",", skiprows=1)
+x, y = d[:, 0], d[:, 1]; cv = []
+for k in (1, 2, 3):
+  X = np.vander(x, k + 1)
+  H = X @ np.linalg.pinv(X)
+  e = (y - H@y) / (1 - H.diagonal())
+  cv += [np.mean(e**2)]
+print(*np.round(cv, 2))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">246.41 243.03 246.83</pre></section>
+</div>
+<div class="data"><p><a href="../data/cars.csv" download>cars.csv</a> Speed (mph) and stopping distance (ft) of 50 cars. R data set cars; Ezekiel, M. (1930), Methods of Correlation Analysis, Wiley.</p><p dir="rtl" lang="ar">سرعة 50 سيارة ومسافة وقوفها.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab13-02/">← Lab 13-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab14-01/">Lab 14-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

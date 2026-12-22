@@ -1,0 +1,10 @@
+A <- c(26,30,54,25,70,52,51,26,67)
+B <- c(27,14,29,19,29,31,41,20,44)
+x <- c(A, B)
+obs <- mean(A) - mean(B)
+cb <- combn(18, 9)
+D <- apply(cb, 2, function(i)
+  mean(x[i]) - mean(x[-i]))
+p <- mean(abs(D) >= obs - 1e-9)
+cat(ncol(cb), round(obs, 4),
+    round(p, 4), "\n")

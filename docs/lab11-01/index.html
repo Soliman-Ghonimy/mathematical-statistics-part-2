@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 11-01: The sign test and the signed-rank test</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The sign test and the signed-rank test</h1><div class="where">Computer lab 11-01 · Chapter 11, Nonparametric Methods and Permutation Tests · Section 11.2, The sign test and the Wilcoxon signed-rank test</div></div>
+<div dir="rtl" lang="ar"><h1>اختبار الإشارة واختبار الرتب ذات الإشارة</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">11-01</bdi> · الفصل 11، الطرق اللامعلمية واختبارات التباديل · القسم 11.2، اختبار الإشارة واختبار ويلكوكسون للرتب ذات الإشارة</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch11_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch11_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">s &lt;- sleep$extra
+d &lt;- s[11:20] - s[1:10]
+d &lt;- d[d != 0]
+sg &lt;- binom.test(sum(d &gt; 0),
+                 sum(d != 0))
+w &lt;- wilcox.test(d, exact = FALSE,
+                 correct = FALSE)
+r &lt;- c(sg$p.value, w$statistic,
+       w$p.value)
+cat(round(r, 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0039 45 0.0076</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats as st
+d = np.array([1.2, 2.4, 1.3, 1.3, 0,
+              1, 1.8, .8, 4.6, 1.4])
+d = d[d != 0]; p = d &gt; 0
+sg = st.binomtest(p.sum(), len(d))
+rk = st.rankdata(abs(d))
+w = st.wilcoxon(d, method="approx")
+r = [sg.pvalue, rk[p].sum(), w[1]]
+print(*np.round(r, 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0039 45.0 0.0076</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab10-03/">← Lab 10-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab11-02/">Lab 11-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

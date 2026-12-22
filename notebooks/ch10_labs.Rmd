@@ -1,0 +1,83 @@
+---
+title: "Chapter 10: Categorical Data and Goodness of Fit"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 10: البيانات الفئوية وجودة التوفيق**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("morley.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## $\chi^{2}$ goodness of fit for the horse kicks
+
+Lab `lab10-01`, Section 10.1
+
+<div dir="rtl">
+
+**اختبار $\chi^{2}$ لجودة التوفيق لبيانات رفس الخيول**، القسم 10.1
+
+</div>
+
+```{r lab10-01}
+o <- c(109, 65, 22, 3, 1)
+lam <- sum(0:4 * o) / sum(o)
+p <- dpois(0:2, lam)
+p <- c(p, 1 - sum(p)); E <- 200 * p
+O <- c(109, 65, 22, 4)
+X2 <- sum((O - E)^2 / E)
+pv <- 1 - pchisq(X2, df = 2)
+r <- c(E, X2, pv)
+cat(round(r, 2), "\n")
+```
+
+## A contingency table: the Titanic
+
+Lab `lab10-02`, Section 10.2
+
+<div dir="rtl">
+
+**جدول توافق: تيتانيك**، القسم 10.2
+
+</div>
+
+```{r lab10-02}
+T <- apply(Titanic, c(1, 4), sum)
+ct <- chisq.test(T)
+r <- c(ct$statistic, ct$parameter,
+       ct$stdres[, "Yes"])
+cat(round(r, 2), "\n")
+```
+
+## Kolmogorov–Smirnov and Shapiro–Wilk tests
+
+Lab `lab10-03`, Section 10.5
+
+<div dir="rtl">
+
+**اختبارا كولموغوروف–سميرنوف وشابيرو–ويلك**، القسم 10.5
+
+</div>
+
+```{r lab10-03}
+x <- c(2.3, 0.8, 5.1, 1.7,
+       3.4, 0.6, 2.9, 4.2)
+k <- ks.test(x, "pexp", 0.25)
+v <- morley$Speed
+s <- shapiro.test(v)
+r <- c(k$statistic, k$p.value,
+       s$statistic, s$p.value)
+cat(round(r, 3), "\n")
+```

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02-03: A general-purpose optimiser started at two points</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>A general-purpose optimiser started at two points</h1><div class="where">Computer lab 02-03 · Chapter 2, Methods of Estimation · Section 2.4, Finding the MLE numerically</div></div>
+<div dir="rtl" lang="ar"><h1>دالة تحسين عامة تبدأ من نقطتين</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">02-03</bdi> · الفصل 2، طرق التقدير · القسم 2.4، إيجاد مقدِّر الإمكان الأعظم عددياً</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch02_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">x &lt;- c(-2.2, -1.6, 1.9, 2.6, 3.3)
+nll &lt;- function(t)  # minus log-lik
+  sum(log(1 + (x - t)^2))
+for (t0 in c(-1.5, 1.9)) {
+  r &lt;- optim(t0, nll, method="BFGS")
+  cat(t0, round(r$par, 3),
+      round(-r$value, 3), "\n")
+}</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">-1.5 -1.356 -8.981 
+1.9 2.283 -6.769</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy.optimize import minimize
+x = np.array([-2.2, -1.6, 1.9,
+              2.6, 3.3])
+f = lambda t: sum(np.log1p((x-t)**2))
+for t0 in (-1.5, 1.9):
+    r = minimize(f, [t0])
+    print(t0, round(r.x[0], 3),
+          round(-r.fun, 3))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">-1.5 -1.356 -8.981
+1.9 2.283 -6.769</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab02-02/">← Lab 02-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab02-06/">Lab 02-06 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

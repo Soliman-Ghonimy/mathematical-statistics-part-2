@@ -1,0 +1,77 @@
+---
+title: "Chapter 15: Introduction to the Linear Model"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 15: مدخل إلى النموذج الخطي**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+Data files of this chapter: run this chunk first (it downloads them when they are not already here).
+
+```{r setup}
+files <- c("cars.csv", "insectsprays.csv")
+for (f in files) if (!file.exists(f))
+  download.file(paste0("https://raw.githubusercontent.com/Soliman-Ghonimy/mathematical-statistics-part-2/main/labs/", f), f, quiet = TRUE)
+```
+
+## Fitting a straight line
+
+Lab `lab15-01`, Section 15.1
+
+<div dir="rtl">
+
+**توفيق خط مستقيم**، القسم 15.1
+
+</div>
+
+```{r lab15-01}
+f <- lm(dist ~ speed, data = cars)
+s <- summary(f)
+r <- c(coef(f), s$sigma, s$r.squared)
+cat(round(r, 3), "\n")
+```
+
+## Confidence and prediction intervals
+
+Lab `lab15-02`, Section 15.2
+
+<div dir="rtl">
+
+**فترتا الثقة والتنبؤ**، القسم 15.2
+
+</div>
+
+```{r lab15-02}
+f <- lm(dist ~ speed, data = cars)
+n <- data.frame(speed = 21)
+ci <- predict(f, n, int = "c")
+pi <- predict(f, n, int = "p")
+r <- c(ci[1:2], pi[2], ci[3], pi[3])
+cat(sprintf("%.1f", r), "\n")
+```
+
+## One-way analysis of variance
+
+Lab `lab15-03`, Section 15.4
+
+<div dir="rtl">
+
+**تحليل التباين الأحادي**، القسم 15.4
+
+</div>
+
+```{r lab15-03}
+d <- read.csv("insectsprays.csv")
+# rows: sprays A-F, 12 plots each
+g <- gl(6, 12, labels = LETTERS[1:6])
+a <- anova(lm(sqrt(d$count) ~ g))
+r <- c(a[1, 4], a[1, 5], a[2, 3])
+cat(signif(r, 3), "\n")
+```

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03-03: The James–Stein estimator</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The James–Stein estimator</h1><div class="where">Computer lab 03-03 · Chapter 3, Properties of Estimators · Section 3.6, Elements of decision theory</div></div>
+<div dir="rtl" lang="ar"><h1>مقدِّر جيمس–شتاين</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">03-03</bdi> · الفصل 3، خصائص المقدِّرات · القسم 3.6، مبادئ نظرية القرار</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch03_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch03_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">set.seed(1)
+k &lt;- 5; N &lt;- 1e4
+x &lt;- matrix(rnorm(N * k, 1), N)
+s &lt;- rowSums(x^2)
+js &lt;- (1 - (k - 2) / s) * x
+r &lt;- c(mean(rowSums((x - 1)^2)),
+       mean(rowSums((js - 1)^2)))
+cat(round(r, 2), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">5.06 3.71</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+rng = np.random.default_rng(1)
+k, N = 5, 10_000
+x = rng.normal(1, 1, (N, k))
+s = (x**2).sum(1)
+js = (1 - (k - 2) / s)[:, None] * x
+r = [((x - 1)**2).sum(1).mean(),
+     ((js - 1)**2).sum(1).mean()]
+print(*np.round(r, 2))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">4.96 3.67</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab03-02/">← Lab 03-02</a><a href="../">All labs · كل المختبرات</a><a href="../lab04-01/">Lab 04-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

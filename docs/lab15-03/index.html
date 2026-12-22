@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 15-03: One-way analysis of variance</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>One-way analysis of variance</h1><div class="where">Computer lab 15-03 · Chapter 15, Introduction to the Linear Model · Section 15.4, One-way analysis of variance as an <i class="m" dir="ltr">F</i> test</div></div>
+<div dir="rtl" lang="ar"><h1>تحليل التباين الأحادي</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">15-03</bdi> · الفصل 15، مدخل إلى النموذج الخطي · القسم 15.4، تحليل التباين الأحادي اختباراً من نوع <i class="m" dir="ltr">F</i></div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch15_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch15_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">d &lt;- read.csv("insectsprays.csv")
+# rows: sprays A-F, 12 plots each
+g &lt;- gl(6, 12, labels = LETTERS[1:6])
+a &lt;- anova(lm(sqrt(d$count) ~ g))
+r &lt;- c(a[1, 4], a[1, 5], a[2, 3])
+cat(signif(r, 3), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">44.8 6.33e-20 0.395</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">import numpy as np
+from scipy import stats
+# rows: sprays A-F, 12 plots each
+x = np.loadtxt("insectsprays.csv",
+  skiprows=1).reshape(6, 12)
+F, p = stats.f_oneway(*np.sqrt(x))
+w = np.sqrt(x).var(1, ddof=1).mean()
+print(*[float(f"{v:.3g}") for v in
+  (F, p, w)])</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">44.8 6.33e-20 0.395</pre></section>
+</div>
+<div class="data"><p><a href="../data/insectsprays.csv" download>insectsprays.csv</a> Insect counts for six sprays, 12 plots each, in the order A to F. R data set InsectSprays; Beall, G. (1942), Biometrika 32, 243–262.</p><p dir="rtl" lang="ar">أعداد الحشرات لستة مبيدات، 12 قطعة لكل مبيد، بالترتيب من A إلى F.</p><p>Save the data file in the folder where you run the code.</p><p dir="rtl" lang="ar">احفظ ملف البيانات في المجلد الذي تشغّل فيه الكود.</p></div>
+<nav aria-label="Labs"><a href="../lab15-02/">← Lab 15-02</a><a href="../">All labs · كل المختبرات</a><a href="../labC-01/">Lab C-01 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

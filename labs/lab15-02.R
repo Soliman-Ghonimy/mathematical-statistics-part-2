@@ -1,0 +1,6 @@
+f <- lm(dist ~ speed, data = cars)
+n <- data.frame(speed = 21)
+ci <- predict(f, n, int = "c")
+pi <- predict(f, n, int = "p")
+r <- c(ci[1:2], pi[2], ci[3], pi[3])
+cat(sprintf("%.1f", r), "\n")

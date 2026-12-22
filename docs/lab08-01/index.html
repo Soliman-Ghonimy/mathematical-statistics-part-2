@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 08-01: The Neyman–Pearson test for the welds</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="top"><span><a href="../">Fundamentals of Statistical Inference: Theory and Applications</a> · Mathematical Statistics II</span><span dir="rtl" lang="ar">أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق · الإحصاء الرياضي، الجزء الثاني</span></div>
+<div class="titles"><div><h1>The Neyman–Pearson test for the welds</h1><div class="where">Computer lab 08-01 · Chapter 8, Optimal Tests and Likelihood Ratio Tests · Section 8.1, The Neyman–Pearson lemma</div></div>
+<div dir="rtl" lang="ar"><h1>اختبار نيمان–بيرسون للوصلات</h1><div class="where">مختبر حاسوبي <bdi dir="ltr">08-01</bdi> · الفصل 8، الاختبارات المثلى واختبارات نسبة الإمكان · القسم 8.1، تمهيدية نيمان–بيرسون</div></div></div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch08_labs.ipynb">Run the Python in Colab · <span lang="ar">شغّله في كولاب</span></a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2/blob/main/notebooks/ch08_labs.Rmd">R notebook (Rmd)</a></div>
+<div class="cols">
+<section><div class="hd"><h2>R</h2><button type="button" data-copy="R">Copy · نسخ</button></div>
+<pre id="R">a &lt;- 1 - pbinom(2, 40, .02)
+g &lt;- (0.05 - a) / dbinom(2, 40, .02)
+pw &lt;- 1 - pbinom(2, 40, .075) +
+  g * dbinom(2, 40, .075)
+cat(round(c(g, pw), 4), "\n")</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0299 0.5923</pre></section>
+<section><div class="hd"><h2>Python</h2><button type="button" data-copy="py">Copy · نسخ</button></div>
+<pre id="py">from scipy.stats import binom
+a = binom.sf(2, 40, .02)
+g = (.05 - a) / binom.pmf(2, 40, .02)
+pw = binom.sf(2, 40, .075) + \
+     g * binom.pmf(2, 40, .075)
+print(round(g, 4), round(pw, 4))</pre>
+<div class="lbl">Output · المخرجات</div>
+<pre class="out">0.0299 0.5923</pre></section>
+</div>
+<nav aria-label="Labs"><a href="../lab07-03/">← Lab 07-03</a><a href="../">All labs · كل المختبرات</a><a href="../lab08-02/">Lab 08-02 →</a></nav>
+<footer><p>Code: MIT licence. The text of the book is all rights reserved. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-2">Repository on GitHub</a></p>
+<p dir="rtl" lang="ar">الكود مرخّص بترخيص <bdi>MIT</bdi>؛ أما نص الكتاب فمحفوظ الحقوق.</p></footer>
+</main><script src="../copy.js"></script></body></html>

@@ -1,0 +1,91 @@
+---
+title: "Chapter 9: Tests for Parameters in Practice"
+output: html_document
+---
+
+Computer labs of *Fundamentals of Statistical Inference: Theory and Applications* (Mathematical Statistics II) by Abdul-Hadi N. Ahmed and Soliman Ghonimy. The code is the code printed in the book; run the cells in order. Code: MIT licence; the text of the book is all rights reserved.
+
+<div dir="rtl">
+
+**الفصل 9: اختبارات المعلمات في التطبيق**
+
+مختبرات كتاب «أساسيات الاستدلال الإحصائي للهندسة وعلوم البيانات: النظرية والتطبيق» (الإحصاء الرياضي، الجزء الثاني). الكود هنا هو المطبوع في الكتاب. شغّل الخلايا بالترتيب. الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+## Paired and unpaired tests of the sleep data
+
+Lab `lab09-01`, Section 9.2
+
+<div dir="rtl">
+
+**اختبارا الأزواج والعيّنتين المستقلتين لبيانات النوم**، القسم 9.2
+
+</div>
+
+```{r lab09-01}
+s <- sleep$extra
+a <- s[1:10]; b <- s[11:20]
+p <- t.test(b, a, paired = TRUE)
+w <- t.test(b, a)
+cat(round(c(p$statistic, p$p.value,
+  w$statistic, w$p.value), 4), "\n")
+```
+
+## Two proportions: $z$ test and Fisher’s exact test
+
+Lab `lab09-02`, Section 9.4
+
+<div dir="rtl">
+
+**نسبتان: اختبار $z$ واختبار فيشر الدقيق**، القسم 9.4
+
+</div>
+
+```{r lab09-02}
+m <- matrix(c(3, 37, 10, 40), 2)
+z <- prop.test(c(3, 10), c(40, 50),
+               correct = FALSE)
+f <- fisher.test(m)
+cat(round(c(sqrt(z$statistic),
+  z$p.value, f$p.value), 4), "\n")
+```
+
+## An equivalence test by TOST
+
+Lab `lab09-03`, Section 9.5
+
+<div dir="rtl">
+
+**اختبار تكافؤ بإجراء TOST**، القسم 9.5
+
+</div>
+
+```{r lab09-03}
+d <- MASS::shoes$B - MASS::shoes$A
+se <- sd(d) / sqrt(10); m <- mean(d)
+ci <- m + c(-1, 1) * qt(.95, 9) * se
+p <- function(e) max(
+  pt((m + e) / se, 9, lower = FALSE),
+  pt((m - e) / se, 9))
+r <- c(ci, p(.5), p(1))
+cat(format(round(r, 4),
+  scientific = FALSE), "\n")
+```
+
+## The size of the $t$ test for exponential data
+
+Lab `lab09-04`, Section 9.6
+
+<div dir="rtl">
+
+**حجم اختبار $t$ للبيانات الأسية**، القسم 9.6
+
+</div>
+
+```{r lab09-04}
+set.seed(1); N <- 20000; n <- 10
+p <- replicate(N,
+  t.test(rexp(n), mu = 1)$p.value)
+cat(mean(p < 0.05), "\n")
+```
